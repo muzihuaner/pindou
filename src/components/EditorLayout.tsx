@@ -22,6 +22,8 @@ interface EditorLayoutProps {
   onContinuePaint: (row: number, col: number) => void
   onEndPaint: () => void
   onFloodFill: (row: number, col: number) => void
+  onReplaceColor: (row: number, col: number) => void
+  onPickColor: (row: number, col: number) => void
   onResize: (rows: number, cols: number) => void
   onToolChange: (tool: Tool) => void
   onColorSelect: (color: string) => void
@@ -52,6 +54,8 @@ export default function EditorLayout({
   onContinuePaint,
   onEndPaint,
   onFloodFill,
+  onReplaceColor,
+  onPickColor,
   onResize,
   onToolChange,
   onColorSelect,
@@ -84,7 +88,7 @@ export default function EditorLayout({
               拼豆编辑器
             </h1>
             <span className="hidden rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-medium text-gray-500 dark:bg-gray-800 dark:text-gray-400 sm:inline-block">
-              {brand?.name ?? 'Perler'} Beads
+              {brand?.name ?? 'Perler'} 豆
             </span>
           </div>
 
@@ -98,7 +102,7 @@ export default function EditorLayout({
         <aside className="order-2 flex-shrink-0 lg:order-1 lg:w-64">
           <div className="panel space-y-4">
             <h2 className="font-heading text-sm font-semibold text-gray-900 dark:text-gray-100">
-              Colors
+              颜色面板
             </h2>
             <ColorPalette
               brandId={brandId}
@@ -113,7 +117,6 @@ export default function EditorLayout({
           <div className="w-full">
             <Toolbar
               tool={tool}
-              selectedColor={selectedColor}
               onToolChange={onToolChange}
               onUndo={onUndo}
               onRedo={onRedo}
@@ -135,12 +138,14 @@ export default function EditorLayout({
             onContinuePaint={onContinuePaint}
             onEndPaint={onEndPaint}
             onFloodFill={onFloodFill}
+            onReplaceColor={onReplaceColor}
+            onPickColor={onPickColor}
             onResize={onResize}
           />
 
           {rows === 29 && cols === 29 && (
             <p className="text-xs text-gray-400 dark:text-gray-500">
-              Standard pegboard: 29 &times; 29
+              标准钉板尺寸: 29 &times; 29
             </p>
           )}
         </section>

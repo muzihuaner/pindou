@@ -29,7 +29,7 @@ export default function BeadTypeSelector({
                 : 'text-gray-600 hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-800'
             }`}
             aria-pressed={isActive}
-            aria-label={`${brand.name} beads`}
+            aria-label={`${brand.name} 豆`}
           >
             <span className="text-lg font-bold font-heading">
               {brandLogos[brand.id]}

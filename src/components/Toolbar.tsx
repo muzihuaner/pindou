@@ -2,6 +2,9 @@ import {
   Pencil,
   Eraser,
   PaintBucket,
+  Replace,
+  Pipette,
+  Hand,
   Undo2,
   Redo2,
   Trash2,
@@ -12,7 +15,6 @@ import type { Tool } from '../hooks/useGrid'
 
 interface ToolbarProps {
   tool: Tool
-  selectedColor: string | null
   onToolChange: (tool: Tool) => void
   onUndo: () => void
   onRedo: () => void
@@ -24,9 +26,12 @@ interface ToolbarProps {
 }
 
 const tools: { id: Tool; label: string; icon: typeof Pencil }[] = [
-  { id: 'pencil', label: 'Pencil', icon: Pencil },
-  { id: 'eraser', label: 'Eraser', icon: Eraser },
-  { id: 'fill', label: 'Fill', icon: PaintBucket },
+  { id: 'pencil', label: '画笔', icon: Pencil },
+  { id: 'eraser', label: '橡皮', icon: Eraser },
+  { id: 'fill', label: '填充', icon: PaintBucket },
+  { id: 'replace', label: '替换', icon: Replace },
+  { id: 'eyedropper', label: '吸管', icon: Pipette },
+  { id: 'pan', label: '平移', icon: Hand },
 ]
 
 export default function Toolbar({
@@ -68,7 +73,7 @@ export default function Toolbar({
         onClick={onUndo}
         disabled={!canUndo}
         className="btn-ghost"
-        aria-label="Undo"
+        aria-label="撤销"
       >
         <Undo2 size={18} />
       </button>
@@ -76,32 +81,30 @@ export default function Toolbar({
         onClick={onRedo}
         disabled={!canRedo}
         className="btn-ghost"
-        aria-label="Redo"
+        aria-label="重做"
       >
         <Redo2 size={18} />
       </button>
 
       <div className="mx-1 h-6 w-px bg-gray-200 dark:bg-gray-700" />
 
-      <button onClick={onImportImage} className="btn-ghost" aria-label="Import image">
+      <button onClick={onImportImage} className="btn-ghost" aria-label="导入图片">
         <ImageUp size={18} />
-        <span className="hidden sm:inline">Image</span>
+        <span className="hidden sm:inline">图片</span>
       </button>
 
-      <button onClick={onExport} className="btn-primary" aria-label="Export">
+      <button onClick={onExport} className="btn-primary" aria-label="导出">
         <Download size={18} />
-        <span className="hidden sm:inline">Export</span>
+        <span className="hidden sm:inline">导出</span>
       </button>
-
-      <div className="ml-auto" />
 
       <button
         onClick={onClear}
-        className="btn-ghost text-red-500 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20"
-        aria-label="Clear grid"
+        className="btn-ghost ml-auto text-red-500 hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-900/20"
+        aria-label="清空网格"
       >
         <Trash2 size={18} />
-        <span className="hidden sm:inline">Clear</span>
+        <span className="hidden sm:inline">清空</span>
       </button>
     </div>
   )

@@ -8,6 +8,13 @@ interface ColorPaletteProps {
   usedColors: Set<string>
 }
 
+function isColorDark(hex: string): boolean {
+  const r = parseInt(hex.slice(1, 3), 16)
+  const g = parseInt(hex.slice(3, 5), 16)
+  const b = parseInt(hex.slice(5, 7), 16)
+  return r * 0.299 + g * 0.587 + b * 0.114 < 140
+}
+
 export default function ColorPalette({
   brandId,
   selectedColor,
@@ -21,7 +28,7 @@ export default function ColorPalette({
     <div className="flex flex-col gap-1.5">
       <div className="flex items-center justify-between">
         <span className="text-xs font-medium text-gray-500 dark:text-gray-400">
-          {brand.colors.length} colors
+          {brand.colors.length} 种颜色
         </span>
       </div>
       <div className="grid grid-cols-6 gap-1.5">
@@ -31,7 +38,7 @@ export default function ColorPalette({
           return (
             <button
               key={color.hex}
-              title={`${color.name}${color.code ? ` (${color.code})` : ''}${isUsed ? ' ✓ Used' : ''}`}
+              title={`${color.name}${color.code ? ` (${color.code})` : ''}${isUsed ? ' ✓ 已用' : ''}`}
               className={`relative h-8 w-full rounded-lg transition-all duration-100 hover:scale-110 hover:shadow-md ${
                 isSelected
                   ? 'ring-2 ring-violet-500 ring-offset-2 dark:ring-offset-gray-900'
@@ -39,7 +46,7 @@ export default function ColorPalette({
               }`}
               style={{ backgroundColor: color.hex }}
               onClick={() => onSelectColor(color.hex)}
-              aria-label={`${color.name}${color.code ? ` code ${color.code}` : ''}`}
+              aria-label={`${color.name}${color.code ? ` 编码 ${color.code}` : ''}`}
               aria-selected={isSelected}
             >
               {isSelected && (
@@ -47,9 +54,7 @@ export default function ColorPalette({
                   <Check
                     size={14}
                     className={
-                      isColorDark(color.hex)
-                        ? 'text-white'
-                        : 'text-gray-900'
+                      isColorDark(color.hex) ? 'text-white' : 'text-gray-900'
                     }
                     strokeWidth={3}
                   />
@@ -72,11 +77,4 @@ export default function ColorPalette({
       </div>
     </div>
   )
-}
-
-function isColorDark(hex: string): boolean {
-  const r = parseInt(hex.slice(1, 3), 16)
-  const g = parseInt(hex.slice(3, 5), 16)
-  const b = parseInt(hex.slice(5, 7), 16)
-  return r * 0.299 + g * 0.587 + b * 0.114 < 140
 }

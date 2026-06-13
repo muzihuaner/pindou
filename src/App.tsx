@@ -18,6 +18,8 @@ function App() {
     continuePaint,
     endPaint,
     floodFill,
+    replaceColor,
+    pickColor,
     undo,
     redo,
     clearGrid,
@@ -61,6 +63,14 @@ function App() {
     [importFromImageData],
   )
 
+  const handlePickColor = useCallback(
+    (row: number, col: number) => {
+      pickColor(row, col)
+      setTool('pencil')
+    },
+    [pickColor, setTool],
+  )
+
   return (
     <>
       <EditorLayout
@@ -79,6 +89,8 @@ function App() {
         onContinuePaint={continuePaint}
         onEndPaint={endPaint}
         onFloodFill={floodFill}
+        onReplaceColor={replaceColor}
+        onPickColor={handlePickColor}
         onResize={resizeGrid}
         onToolChange={setTool}
         onColorSelect={setSelectedColor}
@@ -95,7 +107,7 @@ function App() {
       <button
         onClick={() => setDarkMode(!darkMode)}
         className="fixed bottom-4 right-4 z-40 flex h-10 w-10 items-center justify-center rounded-full bg-white shadow-lg ring-1 ring-gray-200 transition-all hover:scale-105 hover:shadow-xl dark:bg-gray-800 dark:ring-gray-700"
-        aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+        aria-label={darkMode ? '切换到亮色模式' : '切换到暗色模式'}
       >
         {darkMode ? (
           <svg

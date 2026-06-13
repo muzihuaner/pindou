@@ -176,7 +176,7 @@ export default function ExportDialog({
 
       if (usedColors.size > 0) {
         pdf.setFontSize(8)
-        pdf.text('Color Legend', padding, legendY)
+        pdf.text('颜色图例', padding, legendY)
         legendY += 4
 
         const entries = Array.from(usedColors.entries())
@@ -209,12 +209,12 @@ export default function ExportDialog({
       <div className="mx-4 w-full max-w-sm animate-scale-in rounded-2xl border border-gray-200 bg-white p-6 shadow-xl dark:border-gray-700 dark:bg-gray-800">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="font-heading text-lg font-semibold text-gray-900 dark:text-gray-100">
-            Export Pattern
+            导出图纸
           </h2>
           <button
             onClick={onClose}
             className="btn-ghost rounded-full p-1.5"
-            aria-label="Close"
+            aria-label="关闭"
           >
             <X size={20} />
           </button>
@@ -223,7 +223,7 @@ export default function ExportDialog({
         <div className="space-y-4">
           <div className="flex items-center gap-3">
             <label className="label" htmlFor="cell-size">
-              Bead size
+              豆子大小
             </label>
             <input
               id="cell-size"
@@ -247,7 +247,7 @@ export default function ExportDialog({
               className="h-4 w-4 rounded border-gray-300 text-violet-600 focus:ring-violet-500"
             />
             <span className="text-sm text-gray-700 dark:text-gray-300">
-              Show pegboard background
+              显示钉板背景
             </span>
           </label>
 
@@ -258,7 +258,7 @@ export default function ExportDialog({
               className="btn-primary flex-1"
             >
               <FileImage size={16} />
-              PNG
+              PNG 图片
             </button>
             <button
               onClick={exportPDF}
@@ -266,12 +266,12 @@ export default function ExportDialog({
               className="btn-secondary flex-1"
             >
               <FileText size={16} />
-              PDF
+              PDF 模板
             </button>
           </div>
 
           <p className="text-center text-xs text-gray-400 dark:text-gray-500">
-            {cols} &times; {rows} &middot; {brand?.name ?? 'Unknown'} beads
+            {cols} &times; {rows} &middot; {brand?.name ?? '未知'} 豆
           </p>
         </div>
       </div>
